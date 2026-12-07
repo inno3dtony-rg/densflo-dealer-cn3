@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INNO3D Densflo — 经销商资料中心</title>
+<meta name="description" content="Densflo 经销商资料：产品视频、临床病例视频、中文宣传册与合作咨询。">
+<meta name="robots" content="noindex">
+<!-- Pretendard는 영문·숫자용. 중국 본토에서 CDN이 느려도 화면이 멈추지 않도록 비동기로 불러옴 -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" rel="stylesheet" media="print" onload="this.media='all'">
+
+<!-- ══════════════════════════════════════════════════════════════
+     ✏️ 수정 가이드 (중국어판 — 중국 본토, 간체)
+     1) 링크 주소  : 아래 HTML에서  href="..."  부분만 교체
+     2) 문구       : <!-- ✏️ --​> 표시가 붙은 줄의 중국어만 교체
+     3) 원어민 검수 : <!-- 🔎 원어민 검수 --​> 표시가 붙은 문장은 발송 전 중국어 원어민 확인
+     ※ 중국 본토에서는 YouTube·Google Drive가 열리지 않습니다.
+        - 영상: Bilibili 등 중국 내 영상 주소가 생기면 버튼 2~4의 href만 교체
+        - 브로슈어: 이 index.html과 같은 저장소에 Densflo_Brochure_zh-CN.pdf 를 함께 올림(GitHub Pages로 열림)
+     ※ 가격·SW 사용료·중국 허가(NMPA) 관련 문구는 넣지 않습니다.
+     ══════════════════════════════════════════════════════════════ -->
+<style>
+  :root{
+    /* ✏️ 브랜드 색상 */
+    --brand:#0078D8;
+    --brand-light:#4DA6F0;
+    --bg-top:#0A1626;
+    --bg-mid:#0E2A4A;
+    --bg-end:#0B4E8F;
+    --text:#FFFFFF;
+    --text-sub:#C7D6E8;
+    --card:rgba(255,255,255,.07);
+    --card-line:rgba(255,255,255,.16);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    font-family:'Pretendard','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC','Source Han Sans SC',sans-serif;
+    color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(0,120,216,.35), transparent 60%),
+      radial-gradient(700px 500px at -10% 110%, rgba(77,166,240,.22), transparent 55%),
+      linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 55%, var(--bg-end) 100%);
+    background-attachment:fixed;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 20px}
+
+  header{padding:52px 0 6px;text-align:center}
+  .logo{font-weight:800;font-size:24px;letter-spacing:-.5px}
+  .logo b{color:var(--brand-light)}
+  .tag{display:inline-block;margin-top:14px;padding:4px 12px;border:1px solid var(--card-line);border-radius:999px;
+       font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--brand-light)}
+  h1{font-size:clamp(26px,6.4vw,38px);font-weight:800;letter-spacing:.5px;line-height:1.3;margin:16px 0 10px;
+     text-shadow:0 2px 14px rgba(0,0,0,.25)}
+  h1 span{color:var(--brand-light)}
+  .sub{color:var(--text-sub);font-size:15px}
+
+  .menu{padding:30px 0 4px;display:grid;gap:12px}
+  .btn{display:flex;align-items:center;gap:15px;
+       background:var(--card);border:1px solid var(--card-line);border-radius:15px;
+       padding:18px 20px;text-decoration:none;color:var(--text);
+       backdrop-filter:blur(6px);transition:.15s;
+       box-shadow:0 4px 18px rgba(0,0,0,.18)}
+  .btn:hover{transform:translateY(-2px);border-color:var(--brand-light);background:rgba(255,255,255,.11)}
+  .btn .ic{flex:0 0 44px;height:44px;border-radius:12px;background:var(--brand);
+           display:flex;align-items:center;justify-content:center;font-size:20px;
+           box-shadow:0 3px 10px rgba(0,120,216,.4)}
+  .btn .tt{font-weight:800;font-size:16.5px}
+  .btn .dd{color:var(--text-sub);font-size:12.5px;margin-top:1px}
+  .btn .arrow{margin-left:auto;color:var(--text-sub);font-size:18px}
+
+  .minor{text-align:center;padding:14px 0 4px}
+  .minor a{color:var(--text-sub);font-size:13.5px;text-decoration:underline;text-underline-offset:3px}
+  .minor a:hover{color:#fff}
+
+  .box{margin:18px 0 0;background:var(--card);border:1px solid var(--card-line);border-radius:15px;padding:16px 20px}
+  .box h2{font-size:13px;font-weight:700;letter-spacing:.5px;color:var(--brand-light);margin-bottom:10px}
+  .box ul{list-style:none;display:grid;gap:8px}
+  .box li{font-size:13.5px;color:var(--text-sub)}
+  .box li b{color:var(--text);font-weight:700}
+  .box .note{margin-top:10px;font-size:11.5px;color:rgba(199,214,232,.8)}
+
+  .contact{margin:16px 0 0;text-align:center;
+           background:rgba(0,0,0,.22);border:1px solid var(--card-line);border-radius:15px;padding:18px 20px}
+  .contact p{font-size:14.5px}
+  .contact a{color:var(--brand-light);text-decoration:none;font-weight:800;white-space:nowrap}
+  .contact small{display:block;margin-top:6px;color:var(--text-sub);font-size:12.5px}
+
+  .legal{margin:16px 0 0;font-size:11.5px;color:rgba(255,255,255,.55);line-height:1.7;text-align:center}
+
+  footer{padding:20px 0 42px;text-align:center;color:rgba(255,255,255,.45);font-size:11px;line-height:1.7}
+  footer a{color:rgba(255,255,255,.55)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">INNO<b>3D</b></div>
+    <!-- 🔎 원어민 검수 -->
+    <div class="tag">经销商与合作伙伴专区</div>
+    <!-- ✏️ 메인 문구 (브로슈어 표지) -->
+    <h1>从扫描到医患沟通<br><span>Densflo</span></h1>
+    <!-- ✏️ 서브 문구 (브로슈어 2쪽) -->
+    <p class="sub">连接扫描与医患沟通的一体化解决方案</p>
+  </header>
+
+  <nav class="menu">
+
+    <!-- ✏️ 버튼 1 : 딜러 자료 요청 (메일) -->
+    <a class="btn" href="mailto:sales@inno3d.co.kr?subject=Densflo%20Dealer%20Information%20Request%20(China)">
+      <div class="ic">📘</div>
+      <!-- 🔎 원어민 검수 -->
+      <div><div class="tt">索取经销商资料</div>
+      <div class="dd">公司介绍、认证信息与合作条件，通过邮件发送</div></div>
+      <div class="arrow">›</div>
+    </a>
+
+    <!-- ✏️ 버튼 2 : 소개 영상 (YouTube — 중국 본토 접속 불가, 중국 내 영상 주소로 교체 권장) -->
+    <a class="btn" href="https://youtu.be/6nLf4aypuj0" target="_blank" rel="noopener">
+      <div class="ic">▶</div>
+      <!-- 🔎 원어민 검수 -->
+      <div><div class="tt">产品视频</div>
+      <div class="dd">Densflo Scan 与 Codi 实际使用演示（YouTube，英文）</div></div>
+      <div class="arrow">›</div>
+    </a>
+
+    <!-- ✏️ 버튼 3 : 퀵 가이드 영상 (한국어판) -->
+    <a class="btn" href="https://youtu.be/LTx8i4EGsfs" target="_blank" rel="noopener">
+      <div class="ic">🎬</div>
+      <!-- 🔎 원어민 검수 -->
+      <div><div class="tt">快速操作指南视频</div>
+      <div class="dd">安装后的基本操作步骤（YouTube，韩语）</div></div>
+      <div class="arrow">›</div>
+    </a>
+
+    <!-- ✏️ 버튼 4 : 임상 케이스 영상 -->
+    <a class="btn" href="https://youtu.be/-GWteCeMVII" target="_blank" rel="noopener">
+      <div class="ic">🦷</div>
+      <!-- 🔎 원어민 검수 -->
+      <div><div class="tt">临床病例视频</div>
+      <div class="dd">临床中的扫描与修复体病例（YouTube）</div></div>
+      <div class="arrow">›</div>
+    </a>
+
+  </nav>
+
+  <!-- ✏️ 보조 링크 : 중국어 브로슈어 (같은 저장소에 PDF 업로드) -->
+  <div class="minor">
+    <!-- 🔎 원어민 검수 -->
+    <a href="Densflo_Brochure_zh-CN.pdf" target="_blank" rel="noopener">下载中文宣传册（PDF）</a>
+  </div>
+
+  <!-- ✏️ 제품 구성 — 브로슈어 3·9·10·11쪽 문구 -->
+  <section class="box">
+    <h2>Densflo 一体化解决方案</h2>
+    <ul>
+      <li><b>Densflo Scan · IDT-1000</b> — 口内扫描仪与扫描软件，采用双投影仪与单摄像头的双投影技术</li>
+      <li><b>Densflo Codi</b> — 利用3D扫描数据直观展示牙齿状况，生成患者专属的沟通报告</li>
+      <li><b>Densflo Hub</b> — 从创建病例到技工所下单的口腔数据管理云平台</li>
+      <li><b>Densflo Agent</b> — 将现有诊所管理系统中的患者信息与 Densflo Hub 对接</li>
+    </ul>
+    <p class="note">※ 报告仅为医患沟通的参考资料，最终诊断与治疗由主治医生负责。可对接的诊所管理系统请另行咨询。</p>
+  </section>
+
+  <!-- ✏️ 인증 현황 — 확정 문구만 (중국 허가 표기 금지) -->
+  <section class="box">
+    <!-- 🔎 원어민 검수 : 아래 4줄 전부 -->
+    <h2>认证信息</h2>
+    <ul>
+      <li><b>MFDS</b>（韩国食品医药品安全处）医疗器械制造认证 <span style="white-space:nowrap">第26-4138号</span></li>
+      <li><b>CE</b> — Class I，EU MDR 2017/745</li>
+      <li><b>ISO 13485:2016</b> — 医疗器械质量管理体系</li>
+      <li><b>FDA</b> — 设施登记（Reg. No. 3044774668）</li>
+    </ul>
+  </section>
+
+  <div class="contact">
+    <!-- ✏️ 연락처 -->
+    <!-- 🔎 원어민 검수 -->
+    <p>经销与演示咨询&nbsp;&nbsp;<span style="white-space:nowrap">☎ <a href="tel:+82269520693">+82-2-6952-0693</a></span>&nbsp;&nbsp;<span style="white-space:nowrap">✉ <a href="mailto:sales@inno3d.co.kr">sales@inno3d.co.kr</a></span></p>
+    <small>欢迎来信洽谈演示设备、培训及合作事宜，我们将在工作日依次回复。</small>
+  </div>
+
+  <!-- ✏️ 고지 문구 — 브로슈어 12쪽 문구 기준 (삭제 금지) -->
+  <p class="legal">本页所述产品尚未取得中国医疗器械注册证，仅用于产品介绍。</p>
+
+  <footer>
+    INNO3D Co., Ltd. · 412, 225 Gasan digital 1-ro, Geumcheon-gu, Seoul 08501, Republic of Korea · <a href="https://inno3dental.com">inno3dental.com</a><br>
+    © INNO3D Co., Ltd.
+  </footer>
+
+</div>
+</body>
+</html>
